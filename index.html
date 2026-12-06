@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星布谷地图鉴</title>
+<style>
+:root{color-scheme:light;--ink:#233b2b;--muted:#4d6557;--card:#fbfcf4}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:var(--ink);background:#eaf2e3;padding:clamp(1.5rem,6vw,5rem) 1rem}
+main{max-width:45rem;margin:auto}h1{font-size:clamp(2rem,7vw,3rem);margin:0 0 1rem}p{color:var(--muted);line-height:1.65}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin:1.5rem 0}
+nav a{display:block;background:var(--card);border:1px solid #8da48b;border-radius:14px;padding:1rem;color:inherit;text-decoration:none;line-height:1.6}
+nav a:focus-visible,nav a:hover{outline:2px solid #476c49;outline-offset:3px}
+nav strong{display:block;color:#224a30;font-size:1.18rem}small{color:var(--muted)}
+</style>
+</head>
+<body><main><h1>星布谷地图鉴</h1><p>一个非官方的《星布谷地》玩家查询手册。查当前能抓的生物，也能按手头食材找菜谱。</p>
+<nav aria-label="图鉴入口">
+<a href="./creatures.html"><strong>生物图鉴</strong>出没条件、收集记录与当前可抓</a>
+<a href="./recipes.html"><strong>菜谱手册</strong>配方、背包做菜与解锁记录</a>
+</nav><small>进度保存在当前浏览器。换设备时，请在两份图鉴中分别导出并导入备份。</small></main></body>
+</html>
