@@ -61,6 +61,45 @@
  body{padding-bottom:58px}
 }
 
+/* Web-native rounded dropdowns, shared by both field guides. */
+.xb-drop-wrap{display:block;position:relative;width:100%;min-width:0}
+.xb-drop-wrap>select[hidden]{display:none!important}
+.xb-drop-trigger,.xb-edit .xb-edit-input{width:100%;min-width:0;min-height:38px;border:1px solid #bdcec4;border-radius:11px;color:#203632;background:#f8fcf9;font:inherit;text-align:left}
+.xb-drop-trigger{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 10px;cursor:pointer}
+.xb-drop-trigger:disabled{opacity:.55;cursor:default}
+.xb-drop-value{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xb-caret{display:block;flex:0 0 auto;width:8px;height:8px;margin:0 2px 4px;border:solid #42665a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.xb-drop-trigger:hover:not(:disabled),.xb-edit:hover .xb-edit-input{border-color:#6c9d87;background:#fff}
+.xb-drop-trigger[aria-expanded="true"],.xb-edit .xb-edit-input[aria-expanded="true"]{border-color:#478370;background:#fff;box-shadow:0 0 0 2px #39775317}
+.xb-drop-trigger:focus-visible,.xb-edit .xb-edit-input:focus-visible,.xb-edit-toggle:focus-visible{outline:2px solid #32745e;outline-offset:2px}
+.field-select>.xb-drop-wrap{flex:1;min-width:0}
+.fish-catalog>.xb-drop-wrap{width:auto;max-width:min(100%,315px)}
+.result-actions>.xb-drop-wrap{width:auto;min-width:min(9.2rem,100%)}
+.xb-edit{position:relative;display:inline-flex;vertical-align:middle;min-width:0;width:min(13.4rem,100%)}
+.guide-upgrade .xb-edit .xb-edit-input:not([type=checkbox]){min-height:40px;padding:7px 37px 7px 11px;border-radius:11px;background:#f8fcf9}
+.guide-upgrade .xb-edit .xb-edit-input[aria-expanded="true"]:not([type=checkbox]){background:#fff}
+.guide-upgrade .xb-edit .xb-edit-toggle{position:absolute;inset:3px 3px 3px auto;width:31px;min-height:0;border:0;border-radius:8px;display:grid;place-items:center;padding:0;background:transparent;cursor:pointer}
+.guide-upgrade .xb-edit .xb-edit-toggle:hover{background:#e9f3ea}
+#bag-form>label:first-child{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;white-space:nowrap}
+#bag-form>label:nth-child(2){display:inline-flex;align-items:center;gap:6px}
+#bag-form>label:nth-child(2)>.xb-drop-wrap{width:auto;min-width:4.6rem}
+#bag-form>label:first-child>.xb-edit{flex-shrink:1}
+.xb-popover[hidden]{display:none!important}
+.xb-popover{position:fixed;z-index:40;display:block;box-sizing:border-box;margin:0;padding:5px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9fb7a9 transparent;border:1px solid #c0d2c6;border-radius:14px;background:#fff;color:#203632;box-shadow:0 9px 25px #173d2f29;font:inherit;touch-action:pan-y}
+.xb-option{min-height:37px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+.xb-option:before{content:none}
+.xb-option.is-active,.xb-option:hover{background:#edf6f0;color:#123f33}
+.xb-option[aria-selected="true"]{background:#e1f0e6;color:#143f34;font-weight:720}
+.xb-option[aria-selected="true"].is-active{background:#d6ecdf}
+.xb-option[aria-selected="true"]::after{content:"✓";color:#25624e;flex:none}
+.xb-no-match{color:#567067;padding:10px;pointer-events:none}
+.place-picker summary{border-radius:11px;background:#f8fcf9}
+.place-choices{border-radius:12px;padding:5px;background:#fff;box-shadow:0 4px 12px #173d2f11}
+.place-choices label{border-radius:7px;padding:5px 7px}
+.place-choices label:hover,.place-choices label:focus-within{background:#edf6f0}
+@media(max-width:530px){.xb-drop-trigger,.xb-edit .xb-edit-input{min-height:40px}.field .xb-drop-trigger{padding-inline:7px}.xb-edit .xb-edit-input{font-size:1rem}}
+@media(pointer:coarse){.xb-drop-trigger,.xb-option,.guide-upgrade .xb-edit .xb-edit-input:not([type=checkbox]){min-height:44px}}
+
 </style></head><body>
 <header class="top"><div class="wrap"><span class="brand">星布谷地</span><a href="#sources">数据来源</a></div></header>
 <main class="wrap"><section class="hero"><div class="intro"><span class="guide-overline">星布谷地 · 探索手册</span><h1>生物图鉴</h1><p>鱼类、陆地生物与海岸生物</p><div class="progress"><span id="progress-text"></span><progress id="progress" value="0" aria-label="已收集进度"></progress><button class="share-trigger" id="share-open" type="button" aria-haspopup="dialog">分享图鉴</button></div><div id="save-state" class="save-state" role="status" hidden></div><nav class="cover-switch" aria-label="切换图鉴"><a class="guide-switch" id="peer-guide" href="./recipes.html"><span class="guide-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1 0-4h12M5 4v14m4-10h6m-6 4h4"/></svg></span><span>查看菜谱手册</span><svg class="guide-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></nav></div><div class="specimens" id="specimens" aria-hidden="true"></div></section>
@@ -311,6 +350,7 @@ function card(r,snapshot=false){
  return '<article class="card'+(checked?' owned':'')+'">'+badge+'<div class="card-head">'+photo+'<div><h3>'+mark(r.name)+'</h3><p class="small">'+mark(r.type)+(r.no?' #'+mark(r.no):'')+' <span class="rarity '+tone+'">'+mark(quality)+'</span></p>'+label+alternate+recipesLink+'</div>'+status+'</div>'+blocks+context+'<a class="source" href="'+mark(r.url)+'" target="_blank" rel="noopener">查看原图鉴</a></article>';
 }
 function render(){
+ window.xbSyncDropdowns?.();
  const query=$('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
  huntStatus();
  const results=animals.filter(r=>matching(r,query));
@@ -526,4 +566,227 @@ $('specimens').innerHTML=['三色锦鲤','独角仙','太阳海星'].map((name,i
 updateTypeTools();
 setupHunt();
 render();
+/* Keep the original select values and events; only replace their presentation. */
+(function setupRoundDropdowns(){
+ let current=null, raf=0;
+ const controls=[];
+ const popup=document.createElement('div');
+ popup.id='xb-web-listbox';
+ popup.setAttribute('role','listbox');
+ popup.className='xb-popover';
+ popup.hidden=true;
+ document.body.append(popup);
+ function badge(){
+  const chev=document.createElement('span');
+  chev.className='xb-caret';chev.setAttribute('aria-hidden','true');return chev;
+ }
+ function describe(box, name, autocomplete){
+  box.setAttribute('role','combobox');
+  box.setAttribute('aria-haspopup','listbox');
+  box.setAttribute('aria-expanded','false');
+  box.setAttribute('aria-controls',popup.id);
+  box.setAttribute('aria-label',name);
+  if(autocomplete)box.setAttribute('aria-autocomplete','list');
+ }
+ function labelOf(el){
+  const explicit=el.getAttribute('aria-label');
+  if(explicit)return explicit;
+  const via=el.getAttribute('aria-labelledby');
+  if(via) return via.trim().split(/\s+/).map(id=>document.getElementById(id)?.textContent||'').join(' ').trim()||'请选择';
+  const label=el.labels?.[0]||el.closest('label');
+  return label ? [...label.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim()||'请选择' : '请选择';
+ }
+ function close(){
+  if(!current)return;
+  current.control.setAttribute('aria-expanded','false');
+  current.control.removeAttribute('aria-activedescendant');
+  popup.hidden=true;popup.replaceChildren();
+  current=null;
+ }
+ function position(){
+  const state=current;
+  if(!state)return;
+  const rect=state.root.getBoundingClientRect();
+  const visual=window.visualViewport;
+  const leftEdge=visual?.offsetLeft||0,topEdge=visual?.offsetTop||0;
+  const width=visual?.width||document.documentElement.clientWidth,height=visual?.height||window.innerHeight;
+  const minX=leftEdge+9, maxX=leftEdge+width-9, bottom=topEdge+height-9;
+  if(!state.root.getClientRects().length||rect.bottom<topEdge||rect.top>bottom){close();return;}
+  const size=Math.min(maxX-minX,Math.max(150,rect.width));
+  popup.style.left=Math.max(minX,Math.min(rect.left,maxX-size))+'px';
+  popup.style.width=size+'px';
+  const below=Math.max(0,bottom-rect.bottom-6),above=Math.max(0,rect.top-topEdge-15);
+  const up=below<Math.min(170,popup.scrollHeight+2)&&above>below;
+  const max=Math.max(0,Math.min(294,up?above:below));
+  if(max<38){close();return;}
+  popup.style.maxHeight=max+'px';
+  const panelHeight=Math.min(max,popup.scrollHeight+2);
+  popup.style.top=(up?rect.top-panelHeight-6:rect.bottom+6)+'px';
+ }
+ function queuePosition(event){
+  if(!current||popup.contains(event?.target instanceof Node?event.target:null))return;
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;position();});
+ }
+ function highlight(index,scroll){
+  if(!current)return;
+  const items=popup.querySelectorAll('.xb-option');
+  current.active=index;
+  for(const [i,el] of items.entries())el.classList.toggle('is-active',i===index);
+  const selected=items[index];
+  if(selected){
+   current.control.setAttribute('aria-activedescendant',selected.id);
+   if(scroll){
+    const box=popup.getBoundingClientRect(), row=selected.getBoundingClientRect();
+    if(row.top<box.top+4)popup.scrollTop+=row.top-box.top-4;
+    else if(row.bottom>box.bottom-4)popup.scrollTop+=row.bottom-box.bottom+4;
+   }
+  }else current.control.removeAttribute('aria-activedescendant');
+ }
+ function choose(index){
+  const item=current?.items[index];
+  if(!item)return;
+  const state=current;
+  close();state.commit(item);
+ }
+ function draw(state,active){
+  state.items=state.getItems();
+  popup.replaceChildren();
+  const items=state.items;
+  for(const [i,item] of items.entries()){
+   const row=document.createElement('div');
+   row.id='xb-web-option-'+i;
+   row.dataset.xbIndex=String(i);
+   row.className='xb-option';row.setAttribute('role','option');
+   row.setAttribute('aria-selected',String(item.selected));
+   row.textContent=item.label;
+   popup.append(row);
+  }
+  if(!items.length){
+   const empty=document.createElement('div');
+   empty.className='xb-no-match';empty.setAttribute('role','status');
+   empty.textContent=state.empty;popup.append(empty);
+  }
+  popup.scrollTop=0;
+  popup.style.maxHeight='';
+  position();
+  if(current)highlight(active==null?items.findIndex(x=>x.selected):active,true);
+ }
+ function open(state,mode){
+  if(current!==state){close();current=state;state.typeahead='';state.lastTyped=0;}
+  state.control.setAttribute('aria-expanded','true');
+  popup.setAttribute('aria-label',state.name);
+  popup.hidden=false;
+  if(mode==='last'){draw(state,-1);if(current)highlight(state.items.length-1,true);}
+  else draw(state,mode==='first'?0:mode==='none'?-1:null);
+ }
+ function keys(event,state){
+  if(event.isComposing||event.keyCode===229)return;
+  const key=event.key, active=current===state;
+  if(key==='Tab'){if(active)close();return;}
+  if(key==='Escape'){if(active){event.preventDefault();close();}return;}
+  if(state.editable&&event.altKey&&key==='ArrowUp'){if(active){event.preventDefault();close();}return;}
+  if(key==='ArrowDown'||key==='ArrowUp'){
+   event.preventDefault();
+   if(!active){
+    open(state,state.editable?(key==='ArrowDown'?'first':'last'):'selected');
+    if(current===state&&state.active<0)highlight(key==='ArrowDown'?0:state.items.length-1,true);
+   }else if(state.items.length){
+    const next=state.active<0?(key==='ArrowDown'?0:state.items.length-1):state.active+(key==='ArrowDown'?1:-1);
+    highlight(Math.max(0,Math.min(state.items.length-1,next)),true);
+   }
+   return;
+  }
+  if(!state.editable&&active&&(key==='Home'||key==='End')){
+   event.preventDefault();highlight(key==='Home'?0:state.items.length-1,true);return;
+  }
+  if(key==='Enter'||(!state.editable&&key===' ')){
+   if(!active&&!state.editable){event.preventDefault();open(state);return;}
+   if(!active)return;
+   if(state.editable&&state.active<0&&state.items.some(x=>x.value===state.control.value.trim())){close();return;}
+   if(state.items.length){event.preventDefault();choose(state.active<0?0:state.active);}
+   else if(!state.editable)event.preventDefault();
+   return;
+  }
+  if(!state.editable&&key.length===1&&!event.ctrlKey&&!event.altKey&&!event.metaKey){
+   event.preventDefault();
+   if(!active)open(state);
+   if(current!==state)return;
+   const now=Date.now();
+   state.typeahead=(now-state.lastTyped<650?state.typeahead:'')+key.toLocaleLowerCase();
+   state.lastTyped=now;
+   const i=state.items.findIndex(x=>x.label.toLocaleLowerCase().startsWith(state.typeahead));
+   if(i>=0)highlight(i,true);
+  }
+ }
+ popup.addEventListener('pointerdown',event=>{if(event.target.closest('.xb-option')&&event.pointerType!=='touch')event.preventDefault();});
+ popup.addEventListener('click',event=>{const opt=event.target.closest('[data-xb-index]');if(opt)choose(Number(opt.dataset.xbIndex));});
+ document.addEventListener('pointerdown',event=>{if(current&&!current.root.contains(event.target)&&!popup.contains(event.target))close();},true);
+ document.addEventListener('focusin',event=>{if(current&&!current.root.contains(event.target)&&!popup.contains(event.target))close();});
+ document.addEventListener('scroll',queuePosition,true);
+ window.addEventListener('resize',queuePosition);
+ window.visualViewport?.addEventListener('resize',queuePosition);
+ window.visualViewport?.addEventListener('scroll',queuePosition);
+ document.querySelectorAll('select').forEach(el=>{
+  if(el.multiple||el.size>1)return;
+  const name=labelOf(el);
+  const root=document.createElement('span');root.className='xb-drop-wrap';
+  const btn=document.createElement('button');btn.type='button';btn.className='xb-drop-trigger';
+  const value=document.createElement('span');value.className='xb-drop-value';
+  btn.append(value,badge());describe(btn,name);
+  el.before(root);root.append(btn,el);el.hidden=true;el.tabIndex=-1;
+  const state={
+   root,control:btn,name,empty:'没有可选项',
+   getItems:()=>Array.from(el.options).map((opt,index)=>({opt,index})).filter(({opt})=>!opt.disabled&&!opt.hidden&&!opt.parentElement?.disabled).map(({opt,index})=>({index,label:opt.label,selected:opt.selected})),
+   commit(item){
+    if(el.selectedIndex!==item.index){el.selectedIndex=item.index;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+    sync();btn.focus({preventScroll:true});
+   }
+  };
+  function sync(){
+   const label=el.selectedOptions[0]?.label??'请选择';
+   value.textContent=label;btn.title=label;btn.disabled=el.disabled;
+   btn.setAttribute('aria-label',name+'：'+label);
+  }
+  controls.push(sync);
+  el.addEventListener('change',sync);
+  btn.addEventListener('click',()=>current===state?close():open(state));
+  btn.addEventListener('keydown',event=>keys(event,state));
+  sync();
+ });
+ const entry=document.getElementById('bag-name');
+ const source=entry?.list;
+ if(entry&&source){
+  const names=[...source.options].map(o=>o.value).filter(Boolean);
+  const name=labelOf(entry);
+  const root=document.createElement('span');root.className='xb-edit';
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='xb-edit-toggle';
+  toggle.tabIndex=-1;toggle.setAttribute('aria-label','展开或收起食材候选');toggle.append(badge());
+  entry.before(root);root.append(entry,toggle);
+  entry.classList.add('xb-edit-input');entry.removeAttribute('list');entry.autocomplete='off';
+  describe(entry,name,true);
+  let composing=false;
+  const state={
+   control:entry,root,name,editable:true,empty:'没有匹配的食材',
+   getItems(){
+    const q=entry.value.trim().toLocaleLowerCase();
+    const alias=typeof normalizeIngredient==='function'?normalizeIngredient(q):q;
+    const visible=q?names.filter(x=>x.toLocaleLowerCase().includes(q)||x===alias):names;
+    return visible.map((x,i)=>({x,i,rank:q?(x===q||x===alias?0:x.toLocaleLowerCase().startsWith(q)?1:2):0}))
+      .sort((a,b)=>a.rank-b.rank||a.i-b.i)
+      .map(({x})=>({value:x,label:x,selected:x===entry.value.trim()}));
+   },
+   commit(item){entry.value=item.value;entry.focus({preventScroll:true});}
+  };
+  entry.addEventListener('click',()=>{if(current!==state&&!composing)open(state,'none');});
+  entry.addEventListener('input',()=>{if(!composing)open(state,'none');});
+  entry.addEventListener('compositionstart',()=>{composing=true;close();});
+  entry.addEventListener('compositionend',()=>{composing=false;open(state,'none');});
+  entry.addEventListener('keydown',event=>keys(event,state));
+  toggle.addEventListener('pointerdown',event=>{if(event.pointerType!=='touch')event.preventDefault();});
+  toggle.addEventListener('click',()=>{if(current===state)close();else{entry.focus();open(state,'none');}});
+  entry.form?.addEventListener('submit',close,true);
+ }
+ window.xbSyncDropdowns=()=>{controls.forEach(sync=>sync());if(current&&!current.editable)close();};
+})();
+
 </script></body></html>
